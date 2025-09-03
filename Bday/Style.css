@@ -1,0 +1,102 @@
+/* General body style */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+}
+
+/* Container for central content */
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    margin: auto;
+    overflow-y: auto;
+}
+
+/* Headings */
+h1, h2 {
+    color: #ff99cc;
+    margin-bottom: 20px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff3399;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1a75;
+}
+
+/* Scrollable message box */
+.scroll-box {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.85);
+    color: #000;
+    border-radius: 15px;
+    text-align: left;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Balloon styling */
+.balloon {
+    width: 50px;
+    height: 70px;
+    position: absolute;
+    bottom: -100px;
+    border-radius: 50% 50% 50% 50%;
+    opacity: 0.8;
+    animation: float 7s infinite;
+}
+
+/* Balloon floating animation */
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-500px) rotate(15deg); }
+    100% { transform: translateY(-1000px) rotate(-15deg); }
+}
+
+/* Blinking cursor for typing effect */
+.blink {
+    animation: blinkCursor 0.7s steps(1) infinite;
+}
+
+@keyframes blinkCursor {
+    50% { opacity: 0; }
+}
+
+/* Input box for quiz or dream pages */
+input[type="text"] {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+}
+

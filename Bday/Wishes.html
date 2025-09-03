@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Fun!</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    height:100vh;
+    font-family:'Arial',sans-serif;
+    background: linear-gradient(to bottom,#0455c0,#6496c4);
+    overflow:hidden;
+    position:relative;
+}
+
+/* Main container – moved up */
+.wishes-container {
+    position: absolute;
+    top: 30px; /* move it higher */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    text-align: center;
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+h1 { font-size:36px; color:#031229; margin-bottom: 15px; }
+p { font-size:20px; color:#333; margin-bottom:20px; }
+button {
+    padding: 12px 25px;
+    font-size:18px;
+    border:none;
+    border-radius: 10px;
+    background-color: #020449;
+    color: white;
+    cursor:pointer;
+    transition: 0.3s;
+}
+button:hover { background-color: #03021a; }
+
+/* Falling gifts & cake */
+.falling-item {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    bottom:-50px;
+    opacity: 0.9;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+/* Batman */
+.batman {
+    position: absolute;
+    bottom:50px; /* stays at bottom */
+    left:-150px;
+    width:120px;
+    height:220px;
+    background-image: url('image/batman2.jpg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    animation: batmanSlide 4s ease forwards;
+    z-index:20;
+}
+@keyframes batmanSlide {
+    0% { left:-150px; }
+    100% { left:50px; } /* slide closer to left */
+}
+
+/* Batman speech bubble */
+.batman-bubble {
+    position: absolute;
+    bottom: 180px; /* above Batman */
+    left: 150px; /* slightly right */
+    background:black;
+    color: yellow;
+    padding:10px 20px;
+    border-radius:15px;
+    font-weight:bold;
+    font-size:16px;
+    opacity:0;
+    animation: bubbleBatman 2s ease forwards 1.5s;
+}
+@keyframes bubbleBatman {
+    0% { opacity:0; transform: translateY(20px); }
+    100% { opacity:1; transform: translateY(0); }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity:0.9;
+    pointer-events:none;
+    animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(800px) rotate(720deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wishes-container">
+    <h1>🎉 Happy Birthday! 🎉</h1>
+    <p>Enjoy your special day with fun and surprises! 🎂🎁</p>
+    <a href="Birthday.html"><button>Next 🎁</button></a>
+</div>
+
+<!-- Batman -->
+<div class="batman"></div>
+<div class="batman-bubble">Hey buddy! Happy Birthday 🦇</div>
+
+<script>
+// Falling gifts & cakes
+function createItem() {
+    const item = document.createElement('div');
+    item.classList.add('falling-item');
+    item.style.left = Math.random() * window.innerWidth + 'px';
+    item.style.backgroundImage = Math.random() < 0.5 ? "url('image/gift1.jpg')" : "url('cake.png')";
+    item.style.animationDuration = 4 + Math.random()*3 + 's';
+    document.body.appendChild(item);
+    setTimeout(()=> item.remove(), 8000);
+}
+setInterval(createItem, 500);
+
+// Confetti burst
+function createConfetti() {
+    const confettiColors = ['#FF0A54','#FF477E','#FF7096','#FF85A1','#FBB1B9','#FAE0E4'];
+    for(let i=0;i<30;i++){
+        const confetti=document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.backgroundColor = confettiColors[Math.floor(Math.random()*confettiColors.length)];
+        confetti.style.animationDuration = 2 + Math.random()*2 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(()=>confetti.remove(),4000);
+    }
+}
+setTimeout(createConfetti,4000);
+
+// Batman throwing gifts
+setTimeout(()=>{ setInterval(createItem,800); },4000);
+</script>
+</body>
+</html>

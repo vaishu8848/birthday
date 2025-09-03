@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message for You 💖</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    font-family:'Arial',sans-serif;
+    background-image: url('image/msg1.jpg'); /* Replace with your background image */
+    background-size: cover;
+    background-position: center;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    color: #fff;
+}
+
+.container {
+    background: rgba(0,0,0,0.6);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+h1 {
+    color: #bfdddd;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#messageText {
+    font-size: 20px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* Blinking cursor */
+.blink {
+    animation: blinkCursor 0.7s steps(1) infinite;
+}
+@keyframes blinkCursor {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background music -->
+<audio id="love-song" autoplay loop>
+    <source src="audio/snehiove.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<div class="container">
+    <h1>💌 A Letter to You 💌</h1>
+    <div id="messageText"></div>
+</div>
+
+<script>
+const message = `My Love,
+
+I just want you to know how much I miss you. Being away from you makes me realize even more how much I care about you and how important you are in my life. ❤️
+
+I know we’ve had our fights and misunderstandings, but every time we argue, I remember that our love is stronger than any disagreement. I love you, and I truly value the bond we share. Understanding each other is what keeps us together, and I promise to always try my best to see things from your side. 💖
+
+I am so grateful for your patience, your care, and the little things you do that make me feel so loved. Even when we fight, my heart never stops loving you, and I hope you know that. 🥺
+
+I’m sorry for any hurt I may have caused you. I never want to make you sad, and I hope you can forgive me. You mean the world to me, and I will always cherish you and our love. 💌
+
+Always yours,
+vaishu💚`;
+
+const display = document.getElementById('messageText');
+let index = 0;
+
+function typeMessage() {
+    if(index < message.length){
+        if(message[index] !== ' ' && Math.random() < 0.05){
+            display.innerHTML += `<span class="blink">${message[index]}</span>`;
+        } else {
+            display.innerHTML += message[index];
+        }
+        index++;
+        setTimeout(typeMessage, 50);
+    }
+}
+
+typeMessage();
+</script>
+
+</body>
+</html>

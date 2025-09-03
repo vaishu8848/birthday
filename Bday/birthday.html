@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday </title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Arial', sans-serif;
+    overflow:hidden;
+    position: relative;
+    background-image: url('image/bgbday5.webp'); /* Replace with your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.message-container {
+    background: rgba(255,255,255,0.85); /* semi-transparent to see the background */
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    max-width: 600px;
+}
+
+#birthdayMessage {
+    font-size: 30px;
+    color: #ff3399;
+    font-weight: bold;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+}
+
+/* Blinking letter */
+.blink {
+    animation: blinkLetter 0.7s steps(1) infinite;
+}
+@keyframes blinkLetter {
+    50% { opacity: 0; }
+}
+
+/* Floating hearts */
+.floating-heart {
+    position: absolute;
+    font-size: 30px;
+    animation: floatUp 3s linear forwards;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity:1; }
+    100% { transform: translateY(-300px) rotate(360deg); opacity:0; }
+}
+
+/* Next button */
+#nextBtn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border:none;
+    border-radius: 10px;
+    background-color: #ff3399;
+    color: white;
+    cursor:pointer;
+    display: none; /* initially hidden */
+    transition: 0.3s;
+}
+#nextBtn:hover {
+    background-color: #ff1a75;
+}
+</style>
+</head>
+<body>
+<br>
+<div class="message-container">
+    <div id="birthdayMessage"></div>
+    <a href="quiz.html"><button id="nextBtn">Next ➡️ Quiz</button></a>
+</div>
+
+<!-- Background music -->
+<audio id="birthday-song" autoplay loop>
+    <source src="audio/Remoo.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const message = "🎉 H A P P Y   B I R T H D A Y! 🎂\nEven though miles separate us — you in Qatar, me in Kerala —\nmy heart is with you today ❤️💖.\nI wish I could be there to hug you tight and celebrate every moment with you.\nMay your day be filled with endless joy and love 🥰🎁.";
+const display = document.getElementById('birthdayMessage');
+const nextBtn = document.getElementById('nextBtn');
+let index = 0;
+
+// Typing effect with missing/blinking letters
+function typeLetter() {
+    if(index < message.length){
+        if(message[index] !== ' ' && Math.random() < 0.05){
+            display.innerHTML += `<span class="blink">${message[index]}</span>`;
+        } else {
+            display.innerHTML += message[index];
+        }
+        index++;
+        setTimeout(typeLetter, 120);
+        if(Math.random() < 0.1) createHeart();
+    } else {
+        nextBtn.style.display = 'inline-block';
+    }
+}
+
+// Floating heart effect
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+    const hearts = ['💖','❤️','💌','💕'];
+    heart.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left = Math.random()*window.innerWidth + 'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+}
+
+typeLetter();
+</script>
+
+</body>
+</html>
+

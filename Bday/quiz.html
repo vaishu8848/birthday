@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fun Birthday Quiz!</title>
+<style>
+body {
+    margin:0;
+    padding:0;
+    font-family:'Arial',sans-serif;
+    background-image: url('image/quiz4.jpg'); /* Replace with your image */
+    background-size: cover;
+    background-position: center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.quiz-container {
+    background: rgba(255,255,255,0.9);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 700px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h1 {
+    color: #ff3399;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    padding: 10px;
+    font-size: 18px;
+    width: 80%;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 2px solid #ff66a3;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border:none;
+    border-radius: 10px;
+    background-color: #ff3399;
+    color: white;
+    cursor:pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #ff1a75;
+}
+
+#nextPageBtn {
+    display: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🎉 Birthday Quiz About You! 🎉</h1>
+    <div id="quizQuestion"></div>
+    <div id="quizAnswer"></div>
+    <button id="submitBtn">Submit</button>
+    <button id="nextPageBtn" onclick="location.href='game.html'">Next ➡️ Game</button>
+</div>
+
+<script>
+const quizData = [
+    { question: "What is your favorite food? 🍕🍰", answer: "" },
+    { question: "What is your favorite movie or series? 🎬", answer: "" },
+    { question: "Which is your favorite hobby? ⚽🎮", answer: "" },
+    { question: "What is your favorite song? 🎵", answer: "" },
+    { question: "What is your dream birthday gift? 🎁", answer: "" }
+];
+
+let currentQuestion = 0;
+const quizQuestion = document.getElementById('quizQuestion');
+const quizAnswer = document.getElementById('quizAnswer');
+const submitBtn = document.getElementById('submitBtn');
+const nextPageBtn = document.getElementById('nextPageBtn');
+
+function loadQuestion() {
+    if(currentQuestion < quizData.length){
+        quizQuestion.innerHTML = `<h2>${quizData[currentQuestion].question}</h2>`;
+        quizAnswer.innerHTML = `<input type="text" id="userInput" placeholder="Type your answer here">`;
+        submitBtn.style.display = 'inline-block';
+        nextPageBtn.style.display = 'none';
+    } else {
+        quizQuestion.innerHTML = "<h2>🎉 You finished the quiz! 🎉</h2>";
+        quizAnswer.innerHTML = "";
+        submitBtn.style.display = 'none';
+        nextPageBtn.style.display = 'inline-block';
+    }
+}
+
+submitBtn.addEventListener('click', () => {
+    const userInput = document.getElementById('userInput').value.trim();
+    quizData[currentQuestion].answer = userInput;
+    currentQuestion++;
+    loadQuestion();
+});
+
+loadQuestion();
+</script>
+
+</body>
+</html>
